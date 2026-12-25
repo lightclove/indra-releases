@@ -1,7 +1,7 @@
 <p align="center">
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10_11-0078D7?style=flat-square&logo=windows&logoColor=white" />
   <img alt="Linux x86_64" src="https://img.shields.io/badge/Linux-x64-F5C518?style=flat-square&logo=linux&logoColor=black" />
-  <img alt="Android ARM64" src="https://img.shields.io/badge/Android-ARM64-3DDC84?style=flat-square&logo=android&logoColor=white" />
+  <img alt="Android ARM" src="https://img.shields.io/badge/Android-ARM-3DDC84?style=flat-square&logo=android&logoColor=white" />
   <img alt="Windows 7 legacy" src="https://img.shields.io/badge/Windows_7-legacy-6C757D?style=flat-square&logo=windows&logoColor=white" />
 </p>
 
@@ -16,7 +16,7 @@
 [![Windows — Download](https://img.shields.io/badge/Windows-Download-0078D7?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/lightclove/indra-releases/releases/latest)
 [![Linux — Download](https://img.shields.io/badge/Linux-Download-F5C518?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/lightclove/indra-releases/releases)
 [![Android — Download](https://img.shields.io/badge/Android-Download-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/lightclove/indra-releases/releases)
-[![Windows 7 — Download](https://img.shields.io/badge/Windows_7-Download-6C757D?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/lightclove/indra-releases/releases/tag/indra-win7)
+[![Windows 7 — Download](https://img.shields.io/badge/Windows_7-Download-6C757D?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/lightclove/indra-releases/releases)
 
 </div>
 
@@ -32,8 +32,8 @@
 | ------ | ----- | ----------------------- |
 | 💻 Windows 10 / 11 (64 бит) | `indra_…_….zip` | релиз **«Индра … — Windows»**, помечен `Latest` |
 | 🐧 Linux x86_64 | `indra_…-x86_64.AppImage` | релиз **«Индра … — Linux»** |
-| 📱 Android (ARM64) | `mindra_…_….apk` | релиз **«Индра … — Android»** |
-| 🪟 Windows 7 (64 / 32 бит) | `indra_…-win7.zip` | релиз **«Индра … — Windows 7»** |
+| 📱 Android (ARM, 32 и 64 бит) | `mindra_…_….apk` | релиз **«Индра … — Android»** |
+| 🪟 Windows 7 (64 / 32 бит) | `indra_…-win7.zip` | релиз **«Индра … — Windows 7 (legacy)»** |
 
 > ⚠️ Внизу каждого релиза GitHub сам лепит **«Source code (zip)»** и
 > **«Source code (tar.gz)»**. Это не Индра — внутри просто текст этой
@@ -41,18 +41,20 @@
 
 ---
 
-## 🧭 Три уровня сборок
+## 🧭 Уровни сборок
 
-Сверху вниз на странице релизов идут три уровня. **Для обычного использования бери средний — стабильный.**
+На странице релизов лежат стабильные сборки, история прошлых версий и архив.
+**Для обычного использования бери стабильный релиз.**
 
 | Уровень | Пометка | Кому |
 | ------- | ------- | ---- |
-| 🧪 **Предпросмотр** (alpha) | `Pre-release`, выше всех | Хочешь новое раньше и готов мириться с багами |
-| ✅ **Стабильный** | `Latest`, в середине | **Тебе, по умолчанию** |
+| ✅ **Стабильный** | `Latest` у обычного Windows-релиза | **Тебе, по умолчанию** |
+| 🧪 **Предпросмотр** (если опубликован) | `Pre-release` | Хочешь новое раньше и готов мириться с багами |
 | 🗂 **Архив** | ниже всех | Осознанный откат на прежнюю версию |
 
 Метка `Latest` стоит на одном стабильном релизе (сейчас — Windows) и не значит
-«единственно правильный»: Linux и Android качай из своих стабильных релизов рядом.
+«единственно правильный»: Linux, Android и Windows 7 качай из своих стабильных
+релизов рядом.
 
 ---
 
@@ -92,8 +94,8 @@ Chrome, Edge, Telegram и приложения на телефоне сами ч
   `APPIMAGE_EXTRACT_AND_RUN=1 ./indra_….AppImage`.
 - **Android.** Открой apk. Подпись не из магазина — система один раз спросит.
   Дальше иконка **Indra**, не исходный файл. При включении нужен системный VPN,
-  иначе приложения пойдут мимо Tor. Нужен 64-битный ARM (обычные телефоны
-  последних лет).
+  иначе приложения пойдут мимо Tor. Поддерживаются ARM 32 и 64 бит (обычные
+  телефоны и Android TV).
 
 Выключить: на компьютере крестик на левом виске морды или Escape; на телефоне —
 то же касание, которым включал, или системный ключ VPN.
@@ -122,10 +124,12 @@ Chrome, Edge, Telegram и приложения на телефоне сами ч
 запасные каналы под обычный просмотр сайтов. Отдельный «уже свободный» интернет
 не нужен.
 
-**Обновление.** Шестерёнка (на телефоне — меню) → «Обновить», когда сеть уже жива.
-Настройки не затираются. Пока выключен, кнопка: «сначала открой врата». На компьютере
+**Обновление.** Когда сеть уже жива, программа сама сверяет на GitHub, нет ли новой
+стабильной сборки для твоей системы. Есть — поверх окна появляется зелёное
+уведомление «Новая версия!» с кнопкой «Скачать»: она открывает прямую ссылку на файл
+в браузере. Установка ручная, настройки не затираются. Автоустановки нет. На компьютере
 движок Tor рядом подтягивается сам, когда выход есть; на телефоне новый Tor приходит
-вместе с новым apk. Сама программа «вышла версия» не пишет.
+вместе с новым apk.
 
 **Страна выхода** — в шестерёнке или в меню: конкретная страна или «любой».
 Запоминается.
